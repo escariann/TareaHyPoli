@@ -1,5 +1,7 @@
 package main;
+import vistas.PanelDetalles;
 
+import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -31,11 +33,17 @@ public class MainFrame extends JFrame {
 	 * Create the frame.
 	 */
 	public MainFrame() {
+		System.out.println(new java.io.File("img/img1.png").getAbsolutePath());
+		System.out.println(new java.io.File("img/img1.png").exists());
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(100, 100, 641, 472);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
+		
+		contentPane.setLayout(new BorderLayout());
+		contentPane.add(new vistas.PanelDetalles(this), BorderLayout.CENTER)
+		;
 
 	}
 
