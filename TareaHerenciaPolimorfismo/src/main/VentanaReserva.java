@@ -12,6 +12,7 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.Color;
 
 public class VentanaReserva extends JFrame {
 
@@ -27,6 +28,7 @@ public class VentanaReserva extends JFrame {
 	private JTextField textFieldhuespedes;
 	private JButton btncalcular;
 	private JButton btnreserva;
+	private JLabel lblextra;
 
 	/**
 	 * Launch the application.
@@ -49,7 +51,7 @@ public class VentanaReserva extends JFrame {
 	 */
 	public VentanaReserva() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 604, 570);
+		setBounds(100, 100, 692, 570);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -60,15 +62,16 @@ public class VentanaReserva extends JFrame {
 		contentPane.add(lblimagenprop);
 		
 		lblnombreprop = new JLabel("aca va Nombre de la propiedad");
-		lblnombreprop.setBounds(350, 59, 210, 14);
+		lblnombreprop.setBounds(350, 60, 210, 14);
 		contentPane.add(lblnombreprop);
 		
 		lblprecio = new JLabel("aca va precio xnoche");
-		lblprecio.setBounds(350, 100, 142, 14);
+		lblprecio.setBounds(350, 80, 142, 14);
 		contentPane.add(lblprecio);
 		
 		lblcaracteristicas = new JLabel("aca va Caracteristica");
-		lblcaracteristicas.setBounds(350, 140, 197, 14);
+		lblcaracteristicas.setForeground(new Color(0, 0, 0));
+		lblcaracteristicas.setBounds(350, 100, 197, 14);
 		contentPane.add(lblcaracteristicas);
 		
 		JLabel lblnoches = new JLabel("Noches:");
@@ -123,6 +126,11 @@ public class VentanaReserva extends JFrame {
 		textFieldhuespedes.setBounds(121, 282, 86, 20);
 		contentPane.add(textFieldhuespedes);
 		textFieldhuespedes.setColumns(10);
+		
+		lblextra = new JLabel("");
+		lblextra.setForeground(new Color(80, 219, 77));
+		lblextra.setBounds(350, 120, 257, 14);
+		contentPane.add(lblextra);
 
 	}
 	public VentanaReserva (Propiedad propiedad) {
@@ -140,6 +148,7 @@ public class VentanaReserva extends JFrame {
 			else {
 				ImageIcon icon = (new ImageIcon(getClass().getResource("/img/imgcasaplaya.jpg")));
 				lblimagenprop.setIcon(new ImageIcon(icon.getImage().getScaledInstance(300, 200, Image.SCALE_SMOOTH)));
+				lblextra.setText("Casa a 20 metros del mar +100 por noche");
 			}
 		}
 		if (propiedad instanceof Departamento) { 
@@ -152,6 +161,7 @@ public class VentanaReserva extends JFrame {
 			else {
 				ImageIcon icon = (new ImageIcon(getClass().getResource("/img/imgdepa2.png")));
 				lblimagenprop.setIcon(new ImageIcon(icon.getImage().getScaledInstance(300, 200, Image.SCALE_SMOOTH)));
+				lblextra.setText("Depa con balcón +1000 por noche");
 			}
 		}
 		if (propiedad instanceof Residencia) {
@@ -164,6 +174,7 @@ public class VentanaReserva extends JFrame {
 			else { 
 				ImageIcon icon = (new ImageIcon(getClass().getResource("/img/imgresidencia2.png")));
 				lblimagenprop.setIcon(new ImageIcon(icon.getImage().getScaledInstance(300, 200, Image.SCALE_SMOOTH)));
+				lblextra.setText("Cochera más grande +100 por noche");
 			}
 		}
 	}
